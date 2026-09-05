@@ -1,50 +1,55 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Archivo, Space_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const display = Fraunces({
   subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-display",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const body = Archivo({
   subsets: ["latin"],
+  display: "swap",
+  variable: "--font-body",
+});
+
+const mono = Space_Mono({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  display: "swap",
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
   title: {
-    default: "Eniola Fanegan | Software Engineer",
+    default: "Eniola Fanegan — Software Engineer",
     template: "%s | Eniola Fanegan",
   },
   description:
-    "Eniola Fanegan is a passionate Software Engineer specializing in full-stack web development with React, Spring Boot, and modern web technologies. Explore projects, experience, and articles.",
+    "Eniola Fanegan is a software engineer building digital products — selected work, a case-study-first portfolio, experience, and writing.",
   keywords: [
     "Eniola Fanegan",
     "Eniola C. Fanegan",
     "Software Engineer",
-    "Full-Stack Developer",
-    "React Developer",
-    "Spring Boot",
-    "JavaScript",
-    "TypeScript",
     "Frontend Developer",
-    "Backend Developer",
-    "Web Developer",
+    "Full-Stack Developer",
+    "Mobile Developer",
+    "React",
+    "React Native",
+    "Next.js",
+    "TypeScript",
+    "Lagos",
   ],
-  // authors: [{ name: "Eniola Fanegan", url: "https://eniolafanegan.dev" }],
   authors: [{ name: "Eniola Fanegan" }],
   creator: "Eniola Fanegan",
   publisher: "Eniola Fanegan",
-  // metadataBase: new URL("https://eniolafanegan.dev"),
-  alternates: {
-    // canonical: "https://eniolafanegan.dev",
-  },
+  robots: { index: true, follow: true },
   openGraph: {
-    title: "Eniola Fanegan | Software Engineer",
+    title: "Eniola Fanegan — Software Engineer",
     description:
-      "Building modern web experiences with React, TypeScript, and Spring Boot. Explore my portfolio and development journey.",
-    // url: "https://eniolafanegan.dev",
+      "Software engineer building digital products. Selected work, experience, and writing.",
     siteName: "Eniola Fanegan",
     locale: "en_US",
     type: "website",
@@ -53,17 +58,15 @@ export const metadata: Metadata = {
         url: "https://media.licdn.com/dms/image/v2/D4D03AQHzWnQeOIaS3A/profile-displayphoto-crop_800_800/B4DZk4UYjSJYAM-/0/1757586493575?e=1762992000&v=beta&t=SlLHYJSFGHlVElTU6Q6r_G-XloVBCZulcCt_J14VOxA",
         width: 1200,
         height: 630,
-        alt: "Eniola Fanegan - Software Engineer",
+        alt: "Eniola Fanegan — Software Engineer",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Eniola Fanegan | Software Engineer",
-    description:
-      "Full-stack engineer crafting high-performing web applications with React, TypeScript, and Spring Boot.",
+    title: "Eniola Fanegan — Software Engineer",
+    description: "Software engineer building digital products.",
     creator: "@eniola_merem",
-    // images: ["https://eniolafanegan.dev/og-image.jpg"],
   },
   category: "Technology",
 };
@@ -74,19 +77,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <head>
-        <meta name="robots" content="index, follow" />
-        {/* <meta
-          name="google-site-verification"
-          content="YOUR_GOOGLE_VERIFICATION_CODE"
-        /> */}
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html
+      lang="en"
+      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }

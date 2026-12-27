@@ -10,6 +10,8 @@ export type Project = {
   index: string;
   name: string;
   meta: string;
+  role: string;
+  hours: number;
   href: string;
   image: string;
   caption: string;
@@ -25,6 +27,8 @@ export const projects: Project[] = [
     index: "01 / MARKSCERTIFY",
     name: "MarksCertify",
     meta: "Software Engineer · Build time 8h",
+    role: "Software Engineer",
+    hours: 8,
     href: "https://marks-certify-home.vercel.app/",
     image: "/images/markscertify.png",
     caption: "Fig. 01 — MarksCertify · waitlist landing",
@@ -40,6 +44,8 @@ export const projects: Project[] = [
     index: "02 / PAYSKUL",
     name: "PaySkul",
     meta: "Frontend Developer · Build time 18h",
+    role: "Frontend Developer",
+    hours: 18,
     href: "https://payskul.com",
     image: "/images/pay.png",
     caption: "Fig. 02 — PaySkul · Offical site",
@@ -54,6 +60,8 @@ export const projects: Project[] = [
     index: "03 / LEANKS SERVICES",
     name: "Leanks Services",
     meta: "Website Developer · Build time 24h",
+    role: "Website Developer",
+    hours: 24,
     href: "https://leank-services.vercel.app/",
     image: "/images/leanks.png",
     caption: "Fig. 03 — Leanks Services · logistics brand",
@@ -69,6 +77,8 @@ export const projects: Project[] = [
     index: "04 / WEDDING EXPERIENCE",
     name: "Wedding Experience",
     meta: "Olukorede & Oghenevize · Designer & Developer · 12h",
+    role: "Designer & Developer",
+    hours: 12,
     href: "https://olukorede-and-oghenevize.vercel.app/",
     image: "/images/olukorede.png",
     caption: "Fig. 04 — Wedding Experience · Olukorede & Oghenevize",
@@ -81,39 +91,81 @@ export const projects: Project[] = [
   },
 ];
 
-export const whatIDo = [
+export type Service = {
+  name: string;
+  short: string; // tab label on phones
+  icon: "plan" | "build" | "advise" | "coach";
+  outcome: string;
+  items: { title: string; text: string }[];
+};
+
+export const services: Service[] = [
   {
-    key: "A",
-    title: "Frontend",
-    body: "Interfaces that are fast, accessible, and pixel-accurate — built to match the design exactly.",
-    tech: ["React", "Next.js", "TypeScript", "Tailwind"],
+    name: "Product management",
+    short: "Management",
+    icon: "plan",
+    outcome: "You get a plan your team can build from.",
+    items: [
+      { title: "Scoping", text: "What to build, and what to leave out." },
+      { title: "Requirement gathering", text: "What users need, written down." },
+      { title: "PRD writing", text: "One document everyone builds from." },
+      { title: "Sprint task creation", text: "The plan, split into clear tasks." },
+      { title: "Phasing", text: "What ships first, and what can wait." },
+    ],
   },
   {
-    key: "B",
-    title: "Full-stack",
-    body: "APIs, data, and third-party integrations wired end to end, so the front end has something real to talk to.",
-    tech: ["Node", "REST", "SQL", "Cloud"],
+    name: "Product execution",
+    short: "Execution",
+    icon: "build",
+    outcome: "You get a working product, live.",
+    items: [
+      { title: "Website building", text: "Fast, responsive sites that match the design." },
+      { title: "Mobile app building", text: "iOS and Android, from one codebase." },
+      { title: "Software development", text: "Web apps, APIs and integrations, end to end." },
+    ],
   },
   {
-    key: "C",
-    title: "Mobile",
-    body: "Cross-platform apps that feel native on both platforms, from one codebase.",
-    tech: ["React Native"],
+    name: "Consulting",
+    short: "Consulting",
+    icon: "advise",
+    outcome: "You get a second opinion from someone who builds.",
+    items: [
+      { title: "Product partner", text: "I join your team and help decide what to build next." },
+      { title: "Advisor", text: "A sounding board when you have a decision to make." },
+    ],
   },
   {
-    key: "D",
-    title: "Product",
-    body: "Scoping and shaping rough ideas into something shippable — deciding what to cut to make the deadline.",
-    tech: ["Scoping", "Prototyping", "Shipping"],
+    name: "Coaching",
+    short: "Coaching",
+    icon: "coach",
+    outcome: "You learn by building, with someone beside you.",
+    items: [
+      { title: "Beginner to builder", text: "For people who haven’t built anything yet." },
+      { title: "Builder Launchpad", text: "A group programme for new builders." },
+      { title: "1:1 mentorship", text: "Just the two of us, working on your goals." },
+    ],
   },
 ];
 
-export const experience = [
+export type Role = {
+  year: string;
+  org: string;
+  place: string;
+  role: string;
+  dates: string;
+  icon: "mobile" | "payments" | "learning" | "code";
+  summary: string;
+};
+
+// newest first; the dial in Experience.tsx has room for four
+export const experience: Role[] = [
   {
     year: "2026",
     org: "Stealth Startup",
     place: "Remote",
-    meta: "Mobile Developer — 2026 → Present",
+    role: "Mobile Developer",
+    dates: "2026 – Present",
+    icon: "mobile",
     summary:
       "Building the mobile app for a new social platform — a place for communities to rave about sports, crypto, building in tech, and creating content. Working in React Native, TypeScript, Tailwind CSS, and API integration.",
   },
@@ -121,7 +173,9 @@ export const experience = [
     year: "2025",
     org: "PaySkul",
     place: "Remote",
-    meta: "Web Designer, Frontend Developer — Jan 2025 → Aug 2026",
+    role: "Web Designer, Frontend Developer",
+    dates: "Jan 2025 – Aug 2026",
+    icon: "payments",
     summary:
       "Designed and built responsive interfaces with React.js, Vite, and Tailwind CSS for seamless cross-device performance. Worked closely with backend developers to consume REST APIs with clean data handling and state management.",
   },
@@ -129,7 +183,9 @@ export const experience = [
     year: "2024",
     org: "Learn, Play & Grow",
     place: "Lagos",
-    meta: "Computing, Tech Instructor — Jun 2024 → Present",
+    role: "Computing, Tech Instructor",
+    dates: "Jun 2024 – Present",
+    icon: "learning",
     summary:
       "Designed and delivered an HTML and digital-content curriculum for young learners using child-friendly tools. Built differentiated strategies for mixed-ability pupils and guided them through their first real web projects.",
   },
@@ -137,7 +193,9 @@ export const experience = [
     year: "2023",
     org: "NIIT Institute of Technology",
     place: "Lagos",
-    meta: "MMS, Java Faculty — Mar 2023 → Aug 2025",
+    role: "MMS, Java Faculty",
+    dates: "Mar 2023 – Aug 2025",
+    icon: "code",
     summary:
       "Delivered instruction and hands-on support across programming languages and frameworks, lifting students' technical proficiency by around 70%. Ran group projects to build teamwork and collaboration.",
   },

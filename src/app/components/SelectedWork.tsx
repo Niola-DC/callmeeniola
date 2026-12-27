@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { projects, type Project } from "../content";
+import WorkDeck from "./WorkDeck";
 
 function ResultValue({ result }: { result: Project["result"] }) {
   if (typeof result === "string") return <>{result}</>;
@@ -86,6 +87,9 @@ export default function SelectedWork() {
       </div>
 
       <div className="wrap">
+        {/* below 1000px: stacking cards. From 1000px: the pinned layout. CSS shows one of the two. */}
+        <WorkDeck />
+
         <div className="work__stage">
           {/* LEFT — pinned, cross-fading text */}
           <div className="work__panel">

@@ -115,7 +115,6 @@ export default function Hero() {
               <span>62 hours of build time.</span>
             </p>
           </div>
-          <p className="hero__status">Eniola Fanegan, Lagos. Available for work</p>
         </div>
 
         <div className="hero__switch" role="group" aria-label="Headline">

@@ -85,9 +85,7 @@ img { max-width: 100%; display: block; }
 .section {
   padding-block: clamp(3.5rem, 9vw, 8rem);
   scroll-margin-top: 4.5rem;
-  border-top: 1px solid var(--ink);
 }
-.section:first-of-type { border-top: 0; }
 
 .runhead {
   grid-column: 1 / -1;
@@ -233,8 +231,13 @@ img { max-width: 100%; display: block; }
 @keyframes rollIn { from { transform: translateY(115%); } }
 
 .hero__portrait {
-  position: absolute; left: 50%; top: calc(var(--h) * 0.178);
+  --top: 0.178;
+  /* clear just before the cover's edge: the picture drifts down up to 36px */
+  --end: calc(var(--h) * (1 - var(--top)) - 38px);
+  position: absolute; left: 50%; top: calc(var(--h) * var(--top));
   width: calc(var(--h) * 0.69);
+  -webkit-mask-image: linear-gradient(#000 calc(var(--end) - var(--h) * 0.17), rgb(0 0 0 / 0.55) calc(var(--end) - var(--h) * 0.07), transparent var(--end));
+  mask-image: linear-gradient(#000 calc(var(--end) - var(--h) * 0.17), rgb(0 0 0 / 0.55) calc(var(--end) - var(--h) * 0.07), transparent var(--end));
   height: auto;
   max-width: none;
   pointer-events: none;
@@ -264,6 +267,7 @@ img { max-width: 100%; display: block; }
 .hero__intro { left: var(--hero-gutter); }
 .hero__say {
   display: grid;
+  margin-bottom: 1.1rem;
   font-size: clamp(1.375rem, 2vw, 1.875rem);
   font-weight: 500;
   line-height: 1.16;
@@ -272,13 +276,6 @@ img { max-width: 100%; display: block; }
 .hero__say p { grid-area: 1 / 1; transition: opacity 0.4s 0.16s, transform 0.5s var(--roll) 0.16s; }
 .hero__say p[aria-hidden="true"] { opacity: 0; transform: translateY(12px); transition-duration: 0.14s; transition-delay: 0s; }
 .hero__say span { color: color-mix(in srgb, var(--ink-soft) 85%, var(--paper)); }
-.hero__status {
-  display: flex; align-items: center; gap: 0.55rem;
-  margin-block: 0.75rem 1.1rem;
-  font-size: 0.95rem;
-  color: var(--ink-soft);
-}
-.hero__status::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #3f8f4f; }
 
 .hero__switch {
   display: inline-flex;
@@ -314,10 +311,9 @@ img { max-width: 100%; display: block; }
   .hero__word { bottom: calc(var(--h) * 0.605); }
   .hero__word--engineer { font-size: 17.6vw; }
   .hero__word--portfolio { font-size: 16.3vw; }
-  .hero__portrait { top: calc(var(--h) * 0.328); width: min(calc(var(--h) * 0.72), 128vw); }
+  .hero__portrait { --top: 0.328; width: min(calc(var(--h) * 0.72), 128vw); }
   .hero__intro { left: 0; right: 0; bottom: 1.5rem; text-align: center; }
-  .hero__say { position: absolute; left: 0; right: 0; bottom: calc(var(--h) * 0.745); font-size: 1.6875rem; }
-  .hero__status { position: absolute; left: 0; right: 0; bottom: calc(var(--h) * 0.675); justify-content: center; margin: 0; }
+  .hero__say { position: absolute; left: 0; right: 0; bottom: calc(var(--h) * 0.72); margin: 0; font-size: 1.6875rem; }
   .hero__stats, .hero__chip--now { display: none; }
   .hero__chip--stack { left: 0.875rem; top: 70%; }
   .hero__chip--result { left: auto; right: 0.875rem; top: 78%; }
@@ -665,7 +661,7 @@ img { max-width: 100%; display: block; }
 
 /* ============ WHAT I DO — parts flow into Eniola, a result comes out (WhatIDo.tsx) ============ */
 
-.svc { --p: 0; border-top: 1px solid var(--ink); }
+.svc { --p: 0; }
 .svc__title {
   font-family: var(--f-display); font-weight: 300;
   font-size: clamp(2.125rem, min(3.7vw, 6.2vh), 3.375rem);
@@ -858,7 +854,7 @@ img { max-width: 100%; display: block; }
 
 /* ============ EXPERIENCE — roles around a dial (Experience.tsx) ============ */
 
-.dial { --turn: 0; border-top: 1px solid var(--ink); }
+.dial { --turn: 0; }
 .dial__title {
   font-family: var(--f-display); font-weight: 300;
   font-size: clamp(2.125rem, min(3.3vw, 5.6vh), 3rem);
@@ -1006,7 +1002,9 @@ img { max-width: 100%; display: block; }
 
 /* ============ TESTIMONIALS ============ */
 
-#proof { background: var(--paper-2); }
+/* fills the screen, so nothing shows above it while Contact slides over */
+#proof { background: var(--paper-2); display: grid; align-items: center; min-height: 100vh; }
+#proof > .wrap { width: 100%; }
 
 .quotes { grid-column: 1 / -1; display: grid; gap: clamp(2.5rem, 7vw, 4.5rem); }
 .quote blockquote {
@@ -1035,8 +1033,20 @@ img { max-width: 100%; display: block; }
   background: var(--gold);
   color: var(--paper);
   text-align: center;
-  border-top: 1px solid var(--ink);
+  /* slides over the section before it (Contact.tsx) */
+  position: relative; z-index: 1; overflow: clip;
+  display: grid; align-items: center;
+  min-height: 100vh; min-height: 100svh;
+  padding-top: max(6rem, clamp(3.5rem, 9vw, 8rem));
+  scroll-margin-top: 0;
+  border-radius: clamp(24px, 2.6vw, 32px) clamp(24px, 2.6vw, 32px) 0 0;
+  box-shadow: 0 -18px 50px rgb(60 42 20 / 0.16);
 }
+.contact > .wrap { width: 100%; transform: translateY(calc((1 - var(--in, 1)) * 70px)); }
+.is-under { position: sticky; top: var(--stick, 0px); }
+.is-under > .wrap { transform-origin: 50% var(--from, 50%); transform: scale(calc(1 - var(--out, 0) * 0.06)); }
+.is-under::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: var(--ink); opacity: calc(var(--out, 0) * 0.34); }
+
 .contact__title {
   font-family: var(--f-display);
   font-weight: 300;
@@ -1069,7 +1079,7 @@ img { max-width: 100%; display: block; }
 
 /* ============ FOOTER ============ */
 
-.foot { border-top: 1px solid var(--ink); padding-block: clamp(2.5rem, 6vw, 4rem); background: var(--paper); }
+.foot { padding-block: clamp(2.5rem, 6vw, 4rem); background: var(--paper); }
 .foot__in { display: flex; flex-wrap: wrap; gap: 1.5rem 2rem; align-items: baseline; justify-content: space-between; }
 .foot__links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.5rem; }
 .foot__links a { color: var(--ink-soft); transition: color 0.2s; }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Blocks, CodeXml, CreditCard, Pause, Play, Smartphone } from "lucide-react";
+import { Blocks, CodeXml, CreditCard, Smartphone } from "lucide-react";
 import { experience } from "../content";
 
 const icons = { mobile: Smartphone, payments: CreditCard, learning: Blocks, code: CodeXml };
@@ -211,8 +211,9 @@ export default function Experience() {
                 aria-label={`${xp.org}, ${xp.year}`}
                 aria-current={i === active ? "true" : undefined}
                 onClick={() => {
+                  // a tap holds that role; tapping it again starts the movement
+                  setHeld(i === active ? !held : true);
                   setActive(i);
-                  setHeld(true);
                 }}
               >
                 <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
@@ -221,21 +222,7 @@ export default function Experience() {
           })}
           <span className="dial__dot" />
           <span className="dial__dot" />
-          <div className="dial__hub">
-            {experience[active].year}
-            <button
-              type="button"
-              className="dial__hold"
-              aria-label={held ? "Start the movement" : "Pause the movement"}
-              onClick={() => setHeld(!held)}
-            >
-              {held ? (
-                <Play size={18} strokeWidth={1.6} aria-hidden="true" />
-              ) : (
-                <Pause size={18} strokeWidth={1.6} aria-hidden="true" />
-              )}
-            </button>
-          </div>
+          <div className="dial__hub">{experience[active].year}</div>
         </div>
 
         <div className="dial__cards">
